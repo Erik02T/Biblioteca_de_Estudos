@@ -5,7 +5,7 @@ import { commitBlockTransaction } from './block-commands';
 export const codeLanguages = [
   ['', 'Texto simples'], ['javascript', 'JavaScript'], ['typescript', 'TypeScript'], ['python', 'Python'],
   ['java', 'Java'], ['c', 'C'], ['cpp', 'C++'], ['csharp', 'C#'], ['html', 'HTML'], ['css', 'CSS'],
-  ['json', 'JSON'], ['sql', 'SQL'], ['bash', 'Bash'],
+  ['json', 'JSON'], ['sql', 'SQL'], ['bash', 'Bash'], ['mermaid', 'Mermaid (texto seguro)'],
 ] as const;
 
 export const DocumentCodeBlock = CodeBlock.extend({

@@ -25,7 +25,17 @@ export function TemplateDocument({ content, files, coverAttachmentId }: { conten
     if (node.type === 'hardBreak') return <br key={key} />;
     if (node.type === 'horizontalRule') return <hr key={key} />;
     if (node.type === 'toggleBlock') return <details key={key} open><summary>{String(node.attrs?.summary ?? 'Alternante')}</summary>{children}</details>;
-    if (node.type === 'taskItem') return <li key={key}><input type="checkbox" checked={Boolean(node.attrs?.checked)} disabled aria-label="Tarefa do modelo" />{children}</li>;
+    if (node.type === 'diagram') {
+      const source = node.content?.map((child) => child.text ?? '').join('\n') ?? '';
+      return <div key={key} className="document-diagram"><strong>{node.attrs?.kind === 'branch' ? 'Ramos Git' : 'Fluxograma'}</strong><pre>{source}</pre></div>;
+    }
+    if (node.type === 'columns') return <div key={key} className="document-columns">{children}</div>;
+    if (node.type === 'column') return <section key={key} className="document-column">{children}</section>;
+    if (node.type === 'table') return <div key={key} className="table-scroll"><table className="table-view">{children}</table></div>;
+    if (node.type === 'tableRow') return <tr key={key}>{children}</tr>;
+    if (node.type === 'tableHeader') return <th key={key}>{children}</th>;
+    if (node.type === 'tableCell') return <td key={key}>{children}</td>;
+    if (node.type === 'taskItem') return <li key={key} style={{ listStyle: 'none' }}><input type="checkbox" checked={Boolean(node.attrs?.checked)} disabled aria-label="Tarefa do modelo" /> {children}</li>;
     const tag = node.type === 'heading' ? `h${Math.max(1, Math.min(6, Number(node.attrs?.level ?? 2)))}`
       : ({ paragraph: 'p', bulletList: 'ul', orderedList: 'ol', taskList: 'ul', listItem: 'li', blockquote: 'blockquote', callout: 'aside' } as Record<string, string>)[node.type ?? ''] ?? 'div';
     return createElement(tag, { key }, children);
