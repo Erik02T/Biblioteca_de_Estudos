@@ -27,6 +27,13 @@ const nodes = new Set([
   'image',
   'attachment',
   'pageReference',
+  'table',
+  'tableRow',
+  'tableCell',
+  'tableHeader',
+  'columns',
+  'column',
+  'diagram',
 ]);
 const marks = new Set([
   'bold',

@@ -12,6 +12,119 @@ declare module "@tiptap/core" {
   }
 }
 
+export const Diagram = Node.create({
+  name: 'diagram',
+  group: 'block',
+  content: 'text*',
+  defining: true,
+  addAttributes() {
+    return {
+      kind: {
+        default: 'flow',
+        parseHTML: (element) => element.dataset.kind === 'branch' ? 'branch' : 'flow',
+        renderHTML: (attributes) => ({ 'data-kind': attributes.kind ?? 'flow' }),
+      },
+      direction: {
+        default: 'down',
+        parseHTML: (element) => element.dataset.direction === 'right' ? 'right' : 'down',
+        renderHTML: (attributes) => ({ 'data-direction': attributes.direction ?? 'down' }),
+      },
+    };
+  },
+  parseHTML() {
+    return [{ tag: 'div[data-type="diagram"]' }, { tag: 'pre[data-type="diagram"]' }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'diagram', class: 'document-diagram' }), 0];
+  },
+  addNodeView() {
+    return ({ node, getPos, editor }) => {
+      let current = node;
+      const dom = document.createElement('div'); dom.className = 'document-diagram'; dom.dataset.type = 'diagram';
+      const header = document.createElement('div'); header.className = 'document-diagram-header'; header.contentEditable = 'false';
+      const label = document.createElement('strong'); label.textContent = 'Diagrama';
+      const kind = document.createElement('select'); kind.setAttribute('aria-label', 'Tipo do diagrama');
+      kind.add(new Option('Fluxograma', 'flow')); kind.add(new Option('Ramos Git', 'branch'));
+      header.append(label, kind);
+      const preview = document.createElement('div'); preview.className = 'document-diagram-preview'; preview.setAttribute('aria-label', 'Pré-visualização do diagrama');
+      const source = document.createElement('div'); source.className = 'document-diagram-source';
+      dom.append(header, source, preview);
+
+      const update = () => {
+        kind.value = current.attrs.kind === 'branch' ? 'branch' : 'flow';
+        kind.disabled = !editor.isEditable;
+        preview.replaceChildren();
+        const lines = current.textContent.split(/\n+/).map(line => line.trim()).filter(Boolean);
+        if (!lines.length) {
+          const empty = document.createElement('p'); empty.textContent = 'Digite uma linha por etapa.'; preview.append(empty); return;
+        }
+        lines.forEach((line, index) => {
+          const card = document.createElement('div'); card.className = 'document-diagram-node';
+          card.textContent = line;
+          preview.append(card);
+          if (index < lines.length - 1) {
+            const arrow = document.createElement('span'); arrow.className = 'document-diagram-arrow'; arrow.textContent = current.attrs.direction === 'right' ? '→' : '↓'; preview.append(arrow);
+          }
+        });
+      };
+
+      kind.addEventListener('change', () => {
+        const pos = getPos();
+        if (typeof pos !== 'number' || !editor.isEditable) { update(); return; }
+        editor.chain().command(({ tr }) => {
+          tr.setNodeMarkup(pos, undefined, { ...current.attrs, kind: kind.value });
+          return true;
+        }).run();
+      });
+      update();
+      return {
+        dom,
+        contentDOM: source,
+        update(updated) {
+          if (updated.type.name !== 'diagram') return false;
+          current = updated; dom.dataset.kind = String(updated.attrs.kind ?? 'flow'); update(); return true;
+        },
+        stopEvent: (event) => header.contains(event.target as globalThis.Node),
+      };
+    };
+  },
+});
+
+export const Column = Node.create({
+  name: 'column',
+  group: 'block',
+  content: 'block+',
+  defining: true,
+  parseHTML() {
+    return [{ tag: 'section[data-type="column"]' }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['section', mergeAttributes(HTMLAttributes, { 'data-type': 'column', class: 'document-column' }), 0];
+  },
+});
+
+export const Columns = Node.create({
+  name: 'columns',
+  group: 'block',
+  content: 'column+',
+  defining: true,
+  addAttributes() {
+    return {
+      count: {
+        default: 2,
+        parseHTML: (element) => Number(element.dataset.columns ?? 2),
+        renderHTML: (attributes) => ({ 'data-columns': String(attributes.count ?? 2) }),
+      },
+    };
+  },
+  parseHTML() {
+    return [{ tag: 'div[data-type="columns"]' }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'columns', class: 'document-columns' }), 0];
+  },
+});
+
 export const ToggleBlock = Node.create({
   name: "toggleBlock",
   group: "block",
