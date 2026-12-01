@@ -76,6 +76,116 @@ describe('F7 — conteúdo portátil', () => {
     expect(text).not.toContain('javascript:');
     expect(limitations.size).toBe(1);
   });
+  it('reconhece diagramas estruturados sem aceitar nós futuros', () => {
+    expect(
+      knownDocument({
+        type: 'doc',
+        content: [
+          {
+            type: 'diagram',
+            attrs: { kind: 'flow', direction: 'down' },
+            content: [{ type: 'text', text: 'Ctrl + V\nPossui HTML?' }],
+          },
+        ],
+      }),
+    ).toBe(true);
+  });
+  it('reconhece comparações em duas colunas sem aceitar nós futuros', () => {
+    expect(
+      knownDocument({
+        type: 'doc',
+        content: [
+          {
+            type: 'columns',
+            attrs: { count: 2 },
+            content: [
+              {
+                type: 'column',
+                content: [
+                  {
+                    type: 'paragraph',
+                    content: [{ type: 'text', text: 'Conteúdo copiado' }],
+                  },
+                ],
+              },
+              {
+                type: 'column',
+                content: [
+                  {
+                    type: 'paragraph',
+                    content: [{ type: 'text', text: 'Biblioteca de Estudos' }],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    ).toBe(true);
+  });
+  it('reconhece a estrutura editável de tabelas sem aceitar nós futuros', () => {
+    const table = {
+      type: 'doc',
+      content: [
+        {
+          type: 'table',
+          content: [
+            {
+              type: 'tableRow',
+              content: [
+                {
+                  type: 'tableHeader',
+                  content: [
+                    {
+                      type: 'paragraph',
+                      content: [{ type: 'text', text: 'Tipo' }],
+                    },
+                  ],
+                },
+                {
+                  type: 'tableHeader',
+                  content: [
+                    {
+                      type: 'paragraph',
+                      content: [{ type: 'text', text: 'Exemplo' }],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: 'tableRow',
+              content: [
+                {
+                  type: 'tableCell',
+                  content: [
+                    {
+                      type: 'paragraph',
+                      content: [{ type: 'text', text: 'String' }],
+                    },
+                  ],
+                },
+                {
+                  type: 'tableCell',
+                  content: [
+                    {
+                      type: 'paragraph',
+                      content: [{ type: 'text', text: 'Olá' }],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+
+    expect(knownDocument(table)).toBe(true);
+    expect(
+      knownDocument({ type: 'doc', content: [{ type: 'futureTable' }] }),
+    ).toBe(false);
+  });
   it('preserva legado e recusa schema futuro ou profundidade excessiva para escrita', () => {
     expect(knownDocument({ texto: '日本語' })).toBe(true);
     expect(knownDocument({ type: 'doc', schemaVersion: 2 })).toBe(false);

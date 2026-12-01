@@ -63,7 +63,7 @@ test('limites, seleção entre blocos e editor bloqueado não modificam o docume
   expect(editor.getJSON()).toEqual(before);
 });
 
-test.each(['paragraph', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'bulletList', 'orderedList', 'taskList', 'codeBlock', 'blockquote', 'callout', 'toggleBlock', 'horizontalRule'] as BlockType[])('insere %s removendo somente o parágrafo de comando; undo recupera a barra', type => {
+test.each(['paragraph', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'bulletList', 'orderedList', 'taskList', 'codeBlock', 'blockquote', 'callout', 'toggleBlock', 'columns', 'diagram', 'horizontalRule'] as BlockType[])('insere %s removendo somente o parágrafo de comando; undo recupera a barra', type => {
   create([text('Intacto'), text('/titulo')]);
   editor.commands.setTextSelection(editor.state.doc.content.size - 1);
   const before = editor.getJSON();

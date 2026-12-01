@@ -1,0 +1,38 @@
+.dialog { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; box-sizing: border-box; border: 1px solid var(--ui-control-border); border-radius: 12px; padding: 24px; background: var(--ui-surface); color: var(--ui-text); }
+.dialog::backdrop { background: rgb(15 18 26 / 72%); }
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--ui-border); }
+.header h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+.header p { margin-top: 4px; color: var(--ui-muted); font-size: 14px; }
+.badge { flex: 0 0 auto; min-height: 32px; display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid var(--ui-control-border); border-radius: 999px; background: var(--ui-interactive); color: var(--ui-muted); font-size: 12px; }
+.controls { display: grid; gap: 16px; min-width: 0; border: 0; padding: 0; }
+.dropzone { min-height: 170px; display: grid; place-items: center; border: 1px dashed var(--ui-control-border); border-radius: 8px; background: var(--ui-bg); transition: border-color 150ms, background 150ms; }
+.dropzone:hover, .dropzoneActive { border-color: var(--ui-accent); background: var(--ui-selected); }
+.dropzone:focus-within { outline: 3px solid var(--ui-accent); outline-offset: 3px; }
+.dropPrompt { min-width: 0; min-height: 168px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; text-align: center; cursor: pointer; }
+.dropPrompt strong { max-width: 100%; font-size: 16px; overflow-wrap: anywhere; }
+.dropPrompt > span:last-child { color: var(--ui-muted); font-size: 13px; }
+.fileIcon { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 4px; border: 1px solid var(--ui-control-border); border-radius: 8px; background: var(--ui-interactive); color: var(--ui-accent); font-size: 28px; }
+.fileRow { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-interactive); }
+.fileRow > div { min-width: 0; display: grid; }
+.fileRow strong { max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileRow span { color: var(--ui-muted); font-size: 12px; }
+.field { display: grid; gap: 8px; color: var(--ui-muted); font-size: 13px; }
+.destination { min-width: 0; display: grid; gap: 8px; border: 0; }
+.destination legend, .previewSection h3, .notice h3 { margin-bottom: 4px; color: var(--ui-text); font-size: 14px; }
+.destinationOption { min-width: 0; min-height: 56px; display: grid; grid-template-columns: 20px 1fr; align-items: start; gap: 10px; padding: 10px 12px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-bg); cursor: pointer; }
+.destinationOption:has(input:checked) { border-color: var(--ui-accent); background: var(--ui-selected); }
+.destinationOption input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ui-accent); }
+.destinationOption span { min-width: 0; display: grid; gap: 2px; }
+.destinationOption small { color: var(--ui-muted); }
+.destinationDanger:has(input:checked) { border-color: var(--ui-danger); background: color-mix(in srgb, var(--ui-danger) 8%, var(--ui-surface)); }
+.keepOriginal { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.keepOriginal input { width: 18px; height: 18px; accent-color: var(--ui-accent); }
+.notice { border: 1px solid var(--ui-amber); border-radius: 8px; padding: 12px; background: color-mix(in srgb, var(--ui-amber) 8%, var(--ui-surface)); }
+.notice p { margin-top: 4px; font-size: 13px; }
+.error { border: 1px solid var(--ui-danger); border-radius: 8px; padding: 10px 12px; color: var(--ui-danger); }
+.previewSection { min-width: 0; }
+.preview { max-height: 220px; overflow: auto; border: 1px solid var(--ui-border); border-radius: 8px; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--ui-bg); }
+.actions { position: sticky; bottom: -24px; z-index: 2; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin: 4px -24px -24px; padding: 16px 24px 24px; border-top: 1px solid var(--ui-border); background: var(--ui-surface); }
+.primary { border-color: var(--ui-accent); background: var(--ui-accent); color: var(--ui-accent-text); }
+.primary:hover:not(:disabled) { filter: brightness(1.04); }
+@media (max-width: 600px) { .dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); padding: 16px; } .header { margin-bottom: 16px; } .badge { display: none; } .dropzone { min-height: 150px; } .dropPrompt { min-height: 148px; } .fileRow { align-items: flex-start; } .fileRow strong { max-width: 190px; } .actions { position: static; margin: 4px -16px -16px; padding: 12px 16px 16px; } .actions button { flex: 1 1 140px; } }

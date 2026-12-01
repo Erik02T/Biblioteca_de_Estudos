@@ -15,6 +15,8 @@ export const blockTypes = [
   { id: 'blockquote', label: 'Citação', search: 'citacao quote' },
   { id: 'callout', label: 'Destaque', search: 'destaque callout' },
   { id: 'toggleBlock', label: 'Alternante', search: 'alternante toggle' },
+  { id: 'columns', label: 'Comparação em duas colunas', search: 'comparacao colunas lados' },
+  { id: 'diagram', label: 'Diagrama estruturado', search: 'diagrama fluxograma branches git' },
   { id: 'horizontalRule', label: 'Divisor', search: 'divisor linha' },
   { id: 'h4', label: 'Título 4', search: 'titulo h4' },
   { id: 'h5', label: 'Título 5', search: 'titulo h5' },
@@ -66,6 +68,12 @@ function makeBlock(schema: Schema, type: BlockType, source?: ProseMirrorNode): P
   if (/^h[1-6]$/.test(type)) node = schema.nodes.heading.create({ level: Number(type[1]) }, source?.content);
   else if (type === 'bulletList' || type === 'orderedList') node = schema.nodes[type].create(null, schema.nodes.listItem.create(null, paragraph));
   else if (type === 'taskList') node = schema.nodes.taskList.create(null, schema.nodes.taskItem.create({ checked: false }, paragraph));
+  else if (type === 'diagram') node = schema.nodes.diagram.create({ kind: 'flow', direction: 'down' }, schema.text('Ctrl + V\nPossui HTML?'));
+  else if (type === 'columns') {
+    const left = schema.nodes.column.create(null, schema.nodes.paragraph.create(null));
+    const right = schema.nodes.column.create(null, schema.nodes.paragraph.create(null));
+    node = schema.nodes.columns.create({ count: 2 }, [left, right]);
+  }
   else if (type === 'blockquote' || type === 'callout' || type === 'toggleBlock') node = schema.nodes[type].create(null, paragraph);
   else node = schema.nodes[type].create(null, source?.content);
   if (source?.attrs.id) node = node.type.create({ ...node.attrs, id: source.attrs.id }, node.content, node.marks);
